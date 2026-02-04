@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* -------------------------------------------------------------------------- */
+/*                                 VARIABLES                                  */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  /* --- Brand Palette (Teal Theme) --- */
+  --brand-primary: #0C7779;
+  /* Main Teal */
+  --brand-secondary: #249E94;
+  /* Bright Teal */
+  --brand-dark: #005461;
+  /* Deep Teal */
+  --brand-accent: #3BC1A8;
+  /* Light Teal */
+  --brand-gradient: linear-gradient(135deg, #0C7779 0%, #249E94 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #0A6365 0%, #1E827A 100%);
+  /* Adjusted hover for new gradient */
+
+  --text-dark: #0f172a;
+  --text-secondary: #475569;
+
+  /* --- Semantic Colors --- */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+
+  /* --- Surface Colors --- */
+  --bg-body: #f8fafc;
+  --bg-surface: #ffffff;
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-surface: rgba(255, 255, 255, 0.75);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+
+  /* --- Typography --- */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* --- Shadows --- */
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.35);
+
+  /* --- Radius --- */
+  --radius-xl: 1.5rem;
+  /* 24px */
+  --radius-lg: 1rem;
+  /* 16px */
+  --radius-md: 0.75rem;
+  /* 12px */
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                   RESET                                    */
+/* -------------------------------------------------------------------------- */
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.1) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: #1f2937;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #111827;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  /* Reduced from bold variably */
+  letter-spacing: -0.01em;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                COMPONENTS                                  */
+/* -------------------------------------------------------------------------- */
+
+/* --- Buttons (Flat/Standard) --- */
+.btn {
+  font-weight: 500;
+  border-radius: var(--radius-lg);
+  /* Standard rounded corners */
+  padding: 0.6rem 1.2rem;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  border: none;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-brand {
+  background: var(--brand-primary);
+  /* Flat color preferred over heavy gradient */
+  border: 1px solid transparent;
+  color: white;
+}
+
+.btn-brand:hover {
+  background: var(--brand-dark);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.btn-outline-brand {
+  background: transparent;
+  color: var(--brand-primary);
+  border: 2px solid var(--brand-primary);
+}
+
+.btn-outline-brand:hover {
+  background: var(--brand-primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+/* --- Card Styles (Efficient/Flat) --- */
+.glass-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  /* Standard border */
+  box-shadow: var(--shadow-sm);
+  /* Minimal shadow */
+  border-radius: var(--radius-xl);
+  transition: transform 0.2s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--brand-primary);
+}
+
+.glass-surface {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Base card override for Bootstrap */
+.card {
+  border: none;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* --- Form Inputs --- */
+
+.form-control,
+.form-select {
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 2px solid #e5e7eb;
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: white;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.form-floating>label {
+  padding: 0.8rem 1rem;
+}
+
+/* --- Navigation --- */
+
+.navbar {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.5rem;
+  background: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #4b5563 !important;
+  transition: color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--brand-primary) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                 UTILITIES                                  */
+/* -------------------------------------------------------------------------- */
+
+/* Text Gradients */
+.text-gradient {
+  background: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Background Gradients */
+.bg-gradient-brand {
+  background: var(--brand-gradient);
+}
+
+.bg-soft-purple {
+  background-color: #E0F2F1;
+  color: #005461;
+}
+
+/* Mapped to soft teal */
+.bg-soft-blue {
+  background-color: var(--soft-blue);
+  color: #0284c7;
+}
+
+.bg-soft-green {
+  background-color: var(--soft-green);
+  color: #059669;
+}
+
+.bg-soft-orange {
+  background-color: var(--soft-orange);
+  color: #ea580c;
+}
+
+.bg-soft-pink {
+  background-color: var(--soft-pink);
+  color: #be185d;
+}
+
+/* Navbar Animation */
+.nav-link-animated {
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 0.75rem 1.25rem !important;
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.nav-link-animated:hover {
+  color: var(--brand-primary);
+  background: rgba(12, 119, 121, 0.05);
+}
+
+.nav-link-animated.active {
+  color: #fff !important;
+  background: var(--brand-gradient);
+  box-shadow: 0 4px 12px rgba(12, 119, 121, 0.3);
+  font-weight: 600;
+}
+
+
+/* Dashboard Badge */
+.badge-soft {
+  padding: 0.5em 1em;
+  border-radius: 9999px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+/* Grid Background Pattern */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+}
+
+/* Avatar */
+.avatar-ring {
+  border: 3px solid white;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
